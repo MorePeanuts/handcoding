@@ -1,70 +1,61 @@
-# Records docs/images/demo.gif. Run from the repository root:
-#
-#   vhs docs/demo/demo.tape
-#
-# Needs vhs, Go, Neovim and network access (the statement is fetched from
-# leetcode.com).
-
-Output docs/images/demo.gif
-
+# Run with: uv run --locked docs/demo/setup.sh
+Output demo.gif
+Require hc
+Require nvim
 Set Shell "bash"
-Set FontSize 16
-Set Width 1200
-Set Height 720
-Set Padding 16
+Set Width 1120
+Set Height 648
+Set FontSize 18
+Set Padding 14
 Set Theme "Catppuccin Mocha"
-Set TypingSpeed 60ms
+Set Framerate 12
+Set TypingSpeed 85ms
+Set WaitTimeout 30s
 
+# Start on the problem list, with the recording shell hidden.
 Hide
-Type `eval "$(docs/demo/setup.sh)" && clear`
+Type "clear && exec hc"
 Enter
-Sleep 15s
+Wait+Screen /Two Sum/
 Show
+Sleep 1.6s
 
-# The problem list.
-Type "hc"
-Sleep 500ms
-Enter
+Type "v"
+Wait+Screen /Example 1/
 Sleep 2s
+Tab
+Wait+Screen /negative numbers/
+Sleep 1.8s
 
-# Open Two Sum: the statement, and the solution path is copied.
-Enter
-Sleep 2.5s
-Down 6
-Sleep 1.5s
-
-# Test: the solution has a bug.
 Type "t"
-Sleep 4s
+Wait+Screen /Wrong Answer/
+Sleep 3s
 
-# Fix it in the editor.
+# In Neovim, move the insertion below the lookup to avoid reusing index i.
 Type "e"
-Sleep 1.5s
-Type ":%s/j := i;/j := i + 1;/"
-Sleep 800ms
-Enter
+Wait+Screen /Neovim/
+Type "6G"
+Sleep 1.3s
+Type "dd"
+Type "2j"
+Type "p"
 Sleep 1.5s
 Type ":wq"
 Enter
-Sleep 1s
+Wait+Screen /Wrong Answer/
 
-# Test again, then submit.
 Type "t"
-Sleep 3s
+Wait+Screen /3\/3 passed/
+Sleep 1.4s
 Type "s"
-Sleep 3s
+Wait+Screen /9\/9 passed/
+Sleep 2.3s
 
-# Submission history and the recorded code.
 Type "h"
+Wait+Screen /SUBMITTED/
 Sleep 1.5s
 Enter
-Sleep 3s
-
-Escape
-Sleep 300ms
-Escape
-Sleep 300ms
-Escape
-Sleep 300ms
-Type "q"
-Sleep 500ms
+Wait+Screen /Submission #1/
+Tab
+Wait+Screen /return nil/
+Sleep 2.5s
