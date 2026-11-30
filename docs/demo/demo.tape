@@ -3,13 +3,14 @@ Output demo.gif
 Require hc
 Require nvim
 Set Shell "bash"
-Set Width 1120
-Set Height 648
-Set FontSize 18
-Set Padding 14
+Set Width 1200
+Set Height 720
+Set FontSize 16
+Set FontFamily "MesloLGS NF"
+Set Padding 16
 Set Theme "Catppuccin Mocha"
-Set Framerate 12
-Set TypingSpeed 85ms
+# Use the VHS default capture rate, as in the original README recording.
+Set TypingSpeed 60ms
 Set WaitTimeout 30s
 
 # Start on the problem list, with the recording shell hidden.
@@ -23,9 +24,12 @@ Sleep 1.6s
 Type "v"
 Wait+Screen /Example 1/
 Sleep 2s
+Down@120ms 6
+Sleep 850ms
 Tab
 Wait+Screen /negative numbers/
-Sleep 1.8s
+Down
+Sleep 1.5s
 
 Type "t"
 Wait+Screen /Wrong Answer/
@@ -33,13 +37,15 @@ Sleep 3s
 
 # In Neovim, move the insertion below the lookup to avoid reusing index i.
 Type "e"
-Wait+Screen /Neovim/
-Type "6G"
+Wait+Screen /func twoSum/
+Sleep 900ms
+Type "/seen\[x\]"
+Enter
+Sleep 900ms
+Type ":move +3"
+Sleep 500ms
+Enter
 Sleep 1.3s
-Type "dd"
-Type "2j"
-Type "p"
-Sleep 1.5s
 Type ":wq"
 Enter
 Wait+Screen /Wrong Answer/
