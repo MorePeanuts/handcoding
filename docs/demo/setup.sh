@@ -61,4 +61,11 @@ GO
 unset NO_COLOR
 export COLORTERM=truecolor
 vhs "$root/docs/demo/demo.tape"
+# Encode the two captured layers directly to preserve their 20 ms frame timing.
+set -- -v error -nostdin \
+    -framerate 50 -i frames/frame-text-%05d.png \
+    -framerate 50 -i frames/frame-cursor-%05d.png
+terminal='[0:v][1:v]overlay=format=rgb,pad=1200:720:16:16:color=0x1e1e2e'
+ffmpeg "$@" -filter_complex "$terminal,palettegen" -frames:v 1 palette.png
+ffmpeg "$@" -i palette.png -filter_complex "${terminal}[term];[term][2:v]paletteuse=dither=bayer" -loop 0 demo.gif
 mv demo.gif "$root/docs/images/demo.gif"

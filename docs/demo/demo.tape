@@ -1,5 +1,5 @@
 # Run with: uv run --locked docs/demo/setup.sh
-Output demo.gif
+Output frames/
 Require hc
 Require nvim
 Set Shell "bash"
@@ -9,7 +9,7 @@ Set FontSize 16
 Set FontFamily "MesloLGS NF"
 Set Padding 16
 Set Theme "Catppuccin Mocha"
-# Use the VHS default capture rate, as in the original README recording.
+Set Framerate 50
 Set TypingSpeed 60ms
 Set WaitTimeout 30s
 
@@ -24,7 +24,7 @@ Sleep 1.6s
 Type "v"
 Wait+Screen /Example 1/
 Sleep 2s
-Down@120ms 6
+Down@60ms 8
 Sleep 850ms
 Tab
 Wait+Screen /negative numbers/
@@ -36,9 +36,11 @@ Wait+Screen /Wrong Answer/
 Sleep 3s
 
 # In Neovim, move the insertion below the lookup to avoid reusing index i.
+Hide
 Type "e"
-Wait+Screen /func twoSum/
-Sleep 900ms
+Wait+Screen /NORMAL.*solution\.go/
+Show
+Sleep 650ms
 Type "/seen\[x\]"
 Enter
 Sleep 900ms
@@ -47,11 +49,15 @@ Sleep 500ms
 Enter
 Sleep 1.3s
 Type ":wq"
+Sleep 200ms
+Hide
 Enter
 Wait+Screen /Wrong Answer/
+Show
 
 Type "t"
 Wait+Screen /3\/3 passed/
+Down
 Sleep 1.4s
 Type "s"
 Wait+Screen /9\/9 passed/
