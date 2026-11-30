@@ -19,37 +19,43 @@ Type "clear && exec hc"
 Enter
 Wait+Screen /Two Sum/
 Show
-Sleep 1.6s
+Sleep 2.2s
 
 Type "v"
 Wait+Screen /Example 1/
-Sleep 2s
-Down@60ms 8
-Sleep 850ms
+Sleep 3s
+Down@200ms 4
+Sleep 1.5s
 Tab
 Wait+Screen /negative numbers/
 Down
-Sleep 1.5s
+Sleep 2.5s
 
 Type "t"
 Wait+Screen /Wrong Answer/
-Sleep 3s
+Sleep 4s
 
 # In Neovim, move the insertion below the lookup to avoid reusing index i.
 Hide
 Type "e"
 Wait+Screen /NORMAL.*solution\.go/
 Show
+Sleep 2.5s
+Type@160ms "/seen\[x\]"
+Enter
+Type "V"
+Sleep 2.5s
+Type `"ad`
+Sleep 1s
+Down@350ms 2
+Sleep 1s
+Type `"ap`
+Type "V"
+Sleep 3s
+Escape
+Sleep 2s
+Type@200ms ":wq"
 Sleep 650ms
-Type "/seen\[x\]"
-Enter
-Sleep 900ms
-Type ":move +3"
-Sleep 500ms
-Enter
-Sleep 1.3s
-Type ":wq"
-Sleep 200ms
 Hide
 Enter
 Wait+Screen /Wrong Answer/
@@ -58,16 +64,16 @@ Show
 Type "t"
 Wait+Screen /3\/3 passed/
 Down
-Sleep 1.4s
+Sleep 3s
 Type "s"
 Wait+Screen /9\/9 passed/
-Sleep 2.3s
+Sleep 3s
 
 Type "h"
 Wait+Screen /SUBMITTED/
-Sleep 1.5s
+Sleep 2s
 Enter
 Wait+Screen /Submission #1/
 Tab
 Wait+Screen /return nil/
-Sleep 2.5s
+Sleep 3.5s

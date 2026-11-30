@@ -48,6 +48,7 @@ package main
 
 func twoSum(nums []int, target int) []int {
 	seen := map[int]int{}
+	// Look for the partner before saving the current index.
 	for i, x := range nums {
 		seen[x] = i
 		if j, ok := seen[target-x]; ok {
