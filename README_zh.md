@@ -1,6 +1,6 @@
 <div align="center">
 
-# handcoding
+# <img src="docs/images/logo.svg" width="40" align="absmiddle" alt=""> HandCoding
 
 **亲手写代码刷题：用你自己的编辑器，在你自己的机器上判题。**
 

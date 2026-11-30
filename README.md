@@ -1,6 +1,6 @@
 <div align="center">
 
-# handcoding
+# <img src="docs/images/logo.svg" width="40" align="absmiddle" alt=""> HandCoding
 
 **Practice coding problems by hand, in your own editor, judged on your own machine.**
 

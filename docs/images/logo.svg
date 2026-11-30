@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="102 153 336 264">
+  <title>HandCoding</title>
+  <style>
+    path { fill: #141318; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #cba6f7; }
+    }
+  </style>
+  <path d="M106 157h55v85
+    C173 236 185 233 196 233c37 0 66 27 76 62
+    C284 259 316 233 354 233c34 0 63 20 77 48l-40 26
+    C382 292 369 283 353 283c-23 0-40 18-40 42s17 41 40 41
+    c13 0 22-4 35-13l46-31-13 45c-9 30-33 46-67 46
+    c-37 0-67-20-82-57v53h-54v-89c0-18-11-30-29-30
+    s-29 13-29 31v86h-54z"/>
+</svg>
