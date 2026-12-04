@@ -1,6 +1,6 @@
 <div align="center">
 
-# handcoding
+# <img src="docs/images/logo.svg" width="40" align="absmiddle" alt=""> HandCoding
 
 **亲手写代码刷题：用你自己的编辑器，在你自己的机器上判题。**
 
@@ -13,7 +13,7 @@
 
 </div>
 
-<p align="center"><img src="docs/images/demo.gif" alt="用 hc 做 Two Sum：测试失败，在 Neovim 中修复，再提交并查看历史"></p>
+<p align="center"><img src="docs/images/demo.gif" alt="hc 的 TUI 显示「两数之和」的测试返回了两个相同的下标。在 Neovim 中修复后，提交通过全部 9 个用例，历史记录中可以查看修正后的 Go 代码。"></p>
 
 > [!WARNING]
 > 本项目处于早期开发阶段（`v0.x`）。在 1.0 之前，命令行接口、配置文件、题目格式和数据结构都可能发生不兼容的变化，升级后可能需要重新初始化工作区。

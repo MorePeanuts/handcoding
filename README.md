@@ -1,6 +1,6 @@
 <div align="center">
 
-# handcoding
+# <img src="docs/images/logo.svg" width="40" align="absmiddle" alt=""> HandCoding
 
 **Practice coding problems by hand, in your own editor, judged on your own machine.**
 
@@ -13,7 +13,7 @@ English · [简体中文](README_zh.md)
 
 </div>
 
-<p align="center"><img src="docs/images/demo.gif" alt="Solving Two Sum with hc: a failing test, a fix in Neovim, then submit and review the history"></p>
+<p align="center"><img src="docs/images/demo.gif" alt="The hc TUI shows a Two Sum test returning the same index twice. After a fix in Neovim, all nine cases pass and the saved submission shows the corrected Go code."></p>
 
 > [!WARNING]
 > handcoding is in early development (`v0.x`). Until 1.0, the CLI, the configuration, the problem format and the data layout may change incompatibly, and an upgrade may require re-initializing your workspace.

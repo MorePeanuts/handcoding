@@ -1,70 +1,78 @@
-# Records docs/images/demo.gif. Run from the repository root:
-#
-#   vhs docs/demo/demo.tape
-#
-# Needs vhs, Go, Neovim and network access (the statement is fetched from
-# leetcode.com).
-
-Output docs/images/demo.gif
-
+# Run with: uv run --locked docs/demo/setup.sh
+Output frames/
+Require hc
+Require nvim
 Set Shell "bash"
-Set FontSize 16
 Set Width 1200
 Set Height 720
+Set FontSize 16
+Set FontFamily "MesloLGS NF"
 Set Padding 16
 Set Theme "Catppuccin Mocha"
+Set Framerate 50
 Set TypingSpeed 60ms
+Set WaitTimeout 30s
 
+# 0–7s: open Two Sum and show the failing example.
 Hide
-Type `eval "$(docs/demo/setup.sh)" && clear`
+Type "clear && exec hc"
 Enter
-Sleep 15s
+Wait+Screen /Two Sum/
 Show
+Sleep 1.3s
 
-# The problem list.
-Type "hc"
-Sleep 500ms
-Enter
-Sleep 2s
+Type "v"
+Wait+Screen /Example 1/
+Sleep 1.7s
+Tab
+Wait+Screen /negative numbers/
+Down
+Sleep 1.25s
 
-# Open Two Sum: the statement, and the solution path is copied.
-Enter
-Sleep 2.5s
-Down 6
-Sleep 1.5s
-
-# Test: the solution has a bug.
 Type "t"
-Sleep 4s
+Wait+Screen /Wrong Answer/
+Sleep 2.35s
 
-# Fix it in the editor.
+# 7–21s: move the insertion below the lookup to avoid reusing index i.
+Hide
 Type "e"
-Sleep 1.5s
-Type ":%s/j := i;/j := i + 1;/"
-Sleep 800ms
+Wait+Screen /NORMAL.*solution\.go/
+Show
+Sleep 2.25s
+Type@160ms "/seen\[x\]"
 Enter
-Sleep 1.5s
-Type ":wq"
-Enter
+Type "V"
+Sleep 2.25s
+Type `"ad`
 Sleep 1s
-
-# Test again, then submit.
-Type "t"
-Sleep 3s
-Type "s"
-Sleep 3s
-
-# Submission history and the recorded code.
-Type "h"
-Sleep 1.5s
+Down@350ms 2
+Sleep 1s
+Type `"ap`
+Type "V"
+Sleep 2.75s
+Escape
+Sleep 1.59s
+Type@200ms ":wq"
+Sleep 650ms
+Hide
 Enter
-Sleep 3s
+Wait+Screen /Wrong Answer/
 
-Escape
-Sleep 300ms
-Escape
-Sleep 300ms
-Escape
-Sleep 300ms
-Type "q"
-Sleep 500ms
+# 21–28s: retest the same example, submit, and review the saved code.
+Type "t"
+Show
+Wait+Screen /3\/3 passed/
+Down
+Sleep 1.46s
+Type "s"
+Wait+Screen /9\/9 passed/
+Sleep 1.74s
+
+Type "h"
+Wait+Screen /SUBMITTED/
+Sleep 1.25s
+Enter
+Wait+Screen /Submission #1/
+Tab
+Wait+Screen /return nil/
+Sleep 1.7s
